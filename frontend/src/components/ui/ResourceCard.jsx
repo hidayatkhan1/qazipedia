@@ -15,6 +15,13 @@ function formatDate(iso) {
  * item: { title, badgeLabel, fileKind, fileSize, date, fileUrl? }
  * icon: react-icons/fa component name, e.g. "FaBookMedical"
  */
+// Supabase serves a public file as a forced download (instead of opening
+// it in the browser) when the URL has ?download=<file name>.
+function downloadHref(url, name) {
+  const sep = url.includes("?") ? "&" : "?";
+  return `${url}${sep}download=${encodeURIComponent(name || "")}`;
+}
+
 export default function ResourceCard({ item, icon }) {
   const Icon = Icons[icon] || FaFileDownload;
 
@@ -39,15 +46,25 @@ export default function ResourceCard({ item, icon }) {
           <span className="flex items-center gap-1.5 text-xs text-ink-500">
             <FaCalendarAlt size={10} /> {formatDate(item.date)}
           </span>
-          <a
-            href={item.fileUrl || "#"}
-            {...(item.fileUrl
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : { onClick: (e) => e.preventDefault() })}
-            className="flex items-center gap-1.5 text-xs font-semibold text-teal-900 hover:text-amber-600 transition-colors"
-          >
-            <FaDownload size={11} /> Download
-          </a>
+          {item.fileUrl ? (
+            <a
+              href={downloadHref(item.fileUrl, item.fileName || item.title)}
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-xs font-semibold text-teal-900 hover:text-amber-600 transition-colors"
+            >
+              <FaDownload size={11} /> Download
+            </a>
+          ) : (
+            // Built-in sample items have no file. A clickable button that
+            // does nothing looks broken, so say so honestly instead.
+            <span
+              aria-disabled="true"
+              title="No file has been uploaded for this item yet"
+              className="flex items-center gap-1.5 text-xs font-medium text-ink-500/70 cursor-not-allowed"
+            >
+              <FaDownload size={11} /> No file yet
+            </span>
+          )}
         </div>
       </div>
     </Card>
