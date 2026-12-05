@@ -32,6 +32,7 @@ export const adminSections = [
       fileSize: item.fileName || "—",
       date: item.uploadedAt,
       fileUrl: item.fileUrl,
+      fileName: item.fileName,
     }),
   },
   {
@@ -52,6 +53,7 @@ export const adminSections = [
       fileSize: item.fileName || "—",
       date: item.uploadedAt,
       fileUrl: item.fileUrl,
+      fileName: item.fileName,
     }),
   },
   {
@@ -72,6 +74,7 @@ export const adminSections = [
       fileSize: item.fileName || "—",
       date: item.uploadedAt,
       fileUrl: item.fileUrl,
+      fileName: item.fileName,
     }),
   },
   {
@@ -92,6 +95,7 @@ export const adminSections = [
       fileSize: item.fileName || "—",
       date: item.uploadedAt,
       fileUrl: item.fileUrl,
+      fileName: item.fileName,
     }),
   },
   {
@@ -124,6 +128,7 @@ export const adminSections = [
       fileSize: item.fileName || "—",
       date: item.uploadedAt,
       fileUrl: item.fileUrl,
+      fileName: item.fileName,
     }),
   },
 ];
